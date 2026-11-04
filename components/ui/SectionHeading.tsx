@@ -1,5 +1,5 @@
 import { cn } from "@/lib/cn";
-import { FadeIn, RevealLine } from "@/components/ui/FadeIn";
+import { DrawLine, FadeIn, RevealLine } from "@/components/ui/FadeIn";
 
 interface SectionHeadingProps {
   index: string;
@@ -24,7 +24,8 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={cn("mb-14 md:mb-20", className)}>
-      <FadeIn className="mb-8 flex items-center gap-4 border-t border-line pt-5">
+      <FadeIn className="relative mb-8 flex items-center gap-4 border-t border-line pt-5">
+        <DrawLine />
         <span className="label text-accent">{index}</span>
         <span className="label">{eyebrow}</span>
       </FadeIn>
@@ -36,8 +37,8 @@ export function SectionHeading({
         >
           <RevealLine>{title}</RevealLine>
           {emphasis && (
-            <RevealLine delay={0.08} className="italic text-muted">
-              {emphasis}
+            <RevealLine delay={0.08} className="italic">
+              <span className="text-gradient-accent">{emphasis}</span>
             </RevealLine>
           )}
         </h2>

@@ -1,7 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { FadeIn, RevealLine } from "@/components/ui/FadeIn";
+import { motion } from "framer-motion";
+import { DrawLine, EASE_OUT_EXPO, FadeIn, RevealLine } from "@/components/ui/FadeIn";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { RotatingBadge } from "@/components/ui/RotatingBadge";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { SITE, SECTION_IDS } from "@/lib/constants";
@@ -13,6 +17,26 @@ interface FormData {
 }
 
 const initialForm: FormData = { name: "", email: "", message: "" };
+
+/** A little ember burst for the copy button. */
+function Sparks() {
+  return (
+    <span className="pointer-events-none absolute inset-0" aria-hidden="true">
+      {Array.from({ length: 10 }).map((_, i) => {
+        const a = (i / 10) * Math.PI * 2;
+        return (
+          <motion.span
+            key={i}
+            className="absolute left-1/2 top-1/2 h-1.5 w-1.5 rounded-full bg-accent"
+            initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+            animate={{ x: Math.cos(a) * 42, y: Math.sin(a) * 30, opacity: 0, scale: 0.2 }}
+            transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
+          />
+        );
+      })}
+    </span>
+  );
+}
 
 const CHANNELS = [
   { label: "LinkedIn", href: SITE.linkedin },
@@ -63,25 +87,41 @@ export function Contact() {
       aria-labelledby="contact-heading"
     >
       <div
-        className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[800px] w-[1200px] -translate-x-1/2 rounded-full bg-accent/[0.07] blur-[140px]"
+        className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[800px] w-[1200px] -translate-x-1/2 animate-float-b rounded-full bg-[radial-gradient(ellipse,rgba(229,132,79,0.16),transparent_65%)]"
         aria-hidden="true"
       />
 
       <div className="container-page relative">
-        <FadeIn className="mb-8 flex items-center gap-4 border-t border-line pt-5">
+        <FadeIn className="relative mb-8 flex items-center gap-4 border-t border-line pt-5">
+          <DrawLine />
           <span className="label text-accent">05</span>
           <span className="label">Contact</span>
         </FadeIn>
 
-        <h2
-          id="contact-heading"
-          className="font-serif text-[13vw] leading-[0.9] tracking-tightest sm:text-[10vw] lg:text-[8.5rem]"
-        >
-          <RevealLine>Have an idea</RevealLine>
-          <RevealLine delay={0.08}>
-            worth <span className="italic text-accent">building?</span>
-          </RevealLine>
-        </h2>
+        <div className="relative">
+          <h2
+            id="contact-heading"
+            className="font-serif text-[13vw] leading-[0.9] tracking-tightest sm:text-[10vw] lg:text-[8.5rem]"
+          >
+            <RevealLine>Have an idea</RevealLine>
+            <RevealLine delay={0.08}>
+              worth <span className="italic text-gradient-accent">building?</span>
+            </RevealLine>
+          </h2>
+
+          <FadeIn delay={0.3} className="absolute right-0 top-0 hidden lg:block">
+            <Magnetic strength={0.4}>
+              <a
+                href={`mailto:${SITE.email}`}
+                className="group block"
+                aria-label={`Email ${SITE.email}`}
+                data-cursor="Write"
+              >
+                <RotatingBadge text="Let's build something ✦ Say hello ✦ " center="↗" className="h-40 w-40" />
+              </a>
+            </Magnetic>
+          </FadeIn>
+        </div>
 
         <FadeIn delay={0.15} className="mt-10 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
           I&apos;m exploring co-founding opportunities and a few select engagements.
@@ -100,10 +140,16 @@ export function Contact() {
               </a>
               <button
                 onClick={copyEmail}
-                className="label rounded-full border border-line-strong px-3 py-1.5 transition-colors hover:border-foreground hover:text-foreground"
+                className={
+                  "label relative rounded-full border px-3 py-1.5 transition-colors " +
+                  (copied
+                    ? "border-accent bg-accent text-background"
+                    : "border-line-strong hover:border-accent hover:text-accent")
+                }
                 aria-live="polite"
               >
                 {copied ? "Copied ✓" : "Copy"}
+                {copied && <Sparks />}
               </button>
             </div>
 
@@ -112,7 +158,7 @@ export function Contact() {
                 <li key={c.label} className="border-b border-line">
                   <ExternalLink
                     href={c.href}
-                    className="group flex items-center justify-between py-4 text-lg transition-colors hover:text-accent"
+                    className="group flex items-center justify-between py-4 text-lg transition-[color,padding] duration-500 ease-out-expo hover:pl-2 hover:text-accent"
                   >
                     {c.label}
                     <ArrowIcon className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -123,7 +169,8 @@ export function Contact() {
                 <a
                   href={SITE.resumePath}
                   download
-                  className="group flex items-center justify-between py-4 text-lg transition-colors hover:text-accent"
+                  className="group flex items-center justify-between py-4 text-lg transition-[color,padding] duration-500 ease-out-expo hover:pl-2 hover:text-accent"
+                  data-cursor="PDF"
                 >
                   Résumé (PDF)
                   <span className="transition-transform duration-500 ease-out-expo group-hover:translate-y-0.5">↓</span>
@@ -133,7 +180,8 @@ export function Contact() {
           </FadeIn>
 
           <FadeIn delay={0.3} className="lg:col-span-6 lg:col-start-7">
-            <form onSubmit={handleSubmit} noValidate className="rounded-sm border border-line bg-surface/60 p-6 backdrop-blur-sm md:p-10">
+            <SpotlightCard className="rounded-sm border border-line bg-surface/60 backdrop-blur-sm transition-[border-color,box-shadow] duration-500 focus-within:border-accent/50 focus-within:shadow-[0_0_80px_-30px_rgba(229,132,79,0.6)]">
+            <form onSubmit={handleSubmit} noValidate className="p-6 md:p-10">
               <p className="label mb-8">Or leave a note</p>
               <div className="grid gap-8 md:grid-cols-2">
                 <div>
@@ -183,11 +231,14 @@ export function Contact() {
                 </p>
               )}
 
-              <button type="submit" className="btn-solid group mt-10 w-full sm:w-auto">
-                Send message
-                <ArrowIcon className="transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </button>
+              <Magnetic className="mt-10 w-full sm:w-auto">
+                <button type="submit" className="btn-solid group w-full sm:w-auto">
+                  Send message
+                  <ArrowIcon className="transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </button>
+              </Magnetic>
             </form>
+            </SpotlightCard>
           </FadeIn>
         </div>
       </div>

@@ -5,6 +5,19 @@ export interface ProjectLink {
   url: string;
 }
 
+export interface ProjectMedia {
+  /** Square app icon. */
+  icon?: string;
+  /** Wide logo, shown on a light tile when there is no icon. */
+  logo?: string;
+  /** Portrait screenshots (store tiles or raw screens). */
+  shots?: string[];
+  /** 16:10 capture of the live website. */
+  web?: string;
+  /** Brand colour used for glows behind the media. */
+  tint: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -13,9 +26,93 @@ export interface Project {
   description: string;
   tags: string[];
   links: ProjectLink[];
+  /** Shown in the large showcase above the list. */
+  featured?: boolean;
+  badge?: string;
+  media?: ProjectMedia;
 }
 
-export const projects: Project[] = [
+const P = "/images/projects";
+
+const media: Record<string, ProjectMedia> = {
+  "hudhud-campus": {
+    icon: `${P}/hudhud-campus-icon.webp`,
+    shots: [1, 2, 3, 4].map((n) => `${P}/hudhud-campus-${n}.webp`),
+    tint: "#4b1a9e",
+  },
+  ezac: {
+    icon: `${P}/ezac-icon.webp`,
+    web: `${P}/ezac-web.webp`,
+    tint: "#0b6b4f",
+  },
+  "merchant-nation": { web: `${P}/merchant-nation-web.webp`, tint: "#1d6fe0" },
+  "michu-mizan": { logo: `${P}/michu-mizan-logo.webp`, web: `${P}/michu-mizan-web.webp`, tint: "#13a3e3" },
+  vsla: { logo: `${P}/vsla-logo.webp`, tint: "#e5844f" },
+  commercepal: {
+    icon: `${P}/commercepal-icon.webp`,
+    shots: [1, 2, 3].map((n) => `${P}/commercepal-${n}.webp`),
+    tint: "#f5c518",
+  },
+  "hudhud-express": {
+    icon: `${P}/hudhud-express-icon.webp`,
+    shots: [1, 2, 3].map((n) => `${P}/hudhud-express-${n}.webp`),
+    tint: "#e8600f",
+  },
+  abaymart: {
+    icon: `${P}/abaymart-icon.webp`,
+    shots: [1, 2, 3].map((n) => `${P}/abaymart-${n}.webp`),
+    tint: "#0b7a3e",
+  },
+  abaystock: { web: `${P}/abaystock-web.webp`, tint: "#1b8a3f" },
+  abaycrm: { web: `${P}/abaycrm-web.webp`, tint: "#1b8a3f" },
+  "hudhud-delivery": {
+    icon: `${P}/hudhud-delivery-icon.webp`,
+    shots: [1, 2, 3].map((n) => `${P}/hudhud-delivery-${n}.webp`),
+    tint: "#5a54b0",
+  },
+  "hudhud-delivery-driver": {
+    icon: `${P}/hudhud-driver-icon.webp`,
+    shots: [1, 2, 3].map((n) => `${P}/hudhud-driver-${n}.webp`),
+    tint: "#5a54b0",
+  },
+  "tina-driver": { icon: `${P}/tina-driver-icon.webp`, tint: "#f5b400" },
+  iseey: {
+    icon: `${P}/iseey-icon.webp`,
+    shots: [1, 2, 3].map((n) => `${P}/iseey-${n}.webp`),
+    tint: "#c2410c",
+  },
+};
+
+const list: Omit<Project, "media">[] = [
+  {
+    id: "hudhud-campus",
+    title: "HudHud Campus",
+    company: "hudhud",
+    companyLabel: "HudHud Corporation PLC",
+    description:
+      "School management platform that connects parents, students, teachers and admins in one app — QR and location-verified attendance, marks, homework, timetables, online classes, notices, and in-app fee payments with a school wallet.",
+    tags: ["Flutter", "Firebase", "Push Notifications", "QR", "Payments"],
+    links: [
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=com.hudhud.campus",
+      },
+    ],
+    featured: true,
+    badge: "New",
+  },
+  {
+    id: "ezac",
+    title: "Zakat & Awqaf",
+    company: "cbo",
+    companyLabel: "Ethiopian Zakat & Awqaf Commission",
+    description:
+      "Ethiopia's digital home for Zakat and Waqf — calculate zakat with precision, give to verified causes, endow money or land waqf, and follow the impact transparently. Mobile app in Amharic, Afaan Oromo, Somali, Arabic and English.",
+    tags: ["Flutter", "Bloc", "Payments", "Maps", "5 Languages"],
+    links: [{ label: "Visit Site", url: "https://ezaac.com/" }],
+    featured: true,
+    badge: "New",
+  },
   {
     id: "merchant-nation",
     title: "Merchant Nation Command",
@@ -241,6 +338,8 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export const projects: Project[] = list.map((p) => ({ ...p, media: media[p.id] }));
 
 export const companyGroups: { id: CompanyId; label: string }[] = [
   { id: "cbo", label: "Cooperative Bank of Oromia" },

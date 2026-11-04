@@ -11,6 +11,39 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  scrollbar-color: rgba(229, 132, 79, 0.55) var(--background);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #e5844f, #f2b48c);
+  border: 3px solid var(--background);
+  border-radius: 999px;
+}
+
+/* Lets the footer wordmark's spotlight radius animate smoothly. */
+@property --r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Custom cursor (enabled from JS on fine pointers only). Text fields keep the caret. */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+html.custom-cursor input,
+html.custom-cursor textarea {
+  cursor: text !important;
 }
 
 body {
@@ -66,11 +99,27 @@ body::after {
   }
 
   .btn-solid {
-    @apply btn bg-foreground text-background hover:bg-accent;
+    @apply btn relative isolate overflow-hidden bg-accent text-background shadow-[0_0_0_0_rgba(229,132,79,0)] hover:bg-accent-soft hover:shadow-[0_10px_40px_-10px_rgba(229,132,79,0.75)];
+  }
+
+  /* A sheen of light that sweeps across the button on hover. */
+  .btn-solid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-solid:hover::after {
+    transform: translateX(120%);
   }
 
   .btn-outline {
-    @apply btn border border-line-strong text-foreground hover:border-foreground;
+    @apply btn border border-line-strong text-foreground hover:border-accent hover:text-accent;
   }
 
   .field {
@@ -87,8 +136,36 @@ body::after {
     text-wrap: pretty;
   }
 
+  /* Ember gradient text that slowly pans — the site's signature emphasis. */
+  .text-gradient-accent {
+    background-image: linear-gradient(100deg, #e5844f 0%, #f2b48c 25%, #e5844f 50%, #c9622f 75%, #e5844f 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-right: 0.08em;
+    margin-right: -0.08em;
+    animation: gradient-pan 6s linear infinite;
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(237, 233, 227, 0.32);
+  }
+
   .mask-fade-x {
     mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+}
+
+@keyframes gradient-pan {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
   }
 }
 

@@ -34,6 +34,10 @@ const config: Config = {
       animation: {
         marquee: "marquee 40s linear infinite",
         "pulse-dot": "pulse-dot 2.4s ease-out infinite",
+        "spin-slow": "spin 16s linear infinite",
+        "float-a": "float-a 18s ease-in-out infinite",
+        "float-b": "float-b 22s ease-in-out infinite",
+        bob: "bob 5s ease-in-out infinite",
       },
       keyframes: {
         marquee: {
@@ -44,6 +48,19 @@ const config: Config = {
           "0%": { boxShadow: "0 0 0 0 rgba(229, 132, 79, 0.55)" },
           "70%": { boxShadow: "0 0 0 8px rgba(229, 132, 79, 0)" },
           "100%": { boxShadow: "0 0 0 0 rgba(229, 132, 79, 0)" },
+        },
+        "float-a": {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
+          "33%": { transform: "translate3d(-8%, 6%, 0) scale(1.08)" },
+          "66%": { transform: "translate3d(5%, -4%, 0) scale(0.95)" },
+        },
+        bob: {
+          "0%, 100%": { transform: "translateY(0) rotate(-6deg)" },
+          "50%": { transform: "translateY(-10px) rotate(-2deg)" },
+        },
+        "float-b": {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
+          "50%": { transform: "translate3d(10%, -8%, 0) scale(1.12)" },
         },
       },
     },

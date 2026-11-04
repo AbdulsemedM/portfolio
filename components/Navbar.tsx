@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import { cn } from "@/lib/cn";
 import { EASE_OUT_EXPO } from "@/components/ui/FadeIn";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -65,7 +66,7 @@ export function Navbar() {
             aria-label="Back to top"
           >
             {SITE.firstName}
-            <span className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-500 group-hover:scale-150" />
+            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent transition-transform duration-500 group-hover:scale-150" />
           </a>
 
           <ul className="hidden items-center gap-1 md:flex">
@@ -78,7 +79,7 @@ export function Navbar() {
                     active === link.href ? "text-foreground" : "text-muted hover:text-foreground"
                   )}
                 >
-                  <span className="font-mono text-[10px] text-subtle">0{i + 1}</span>
+                  <span className={cn("font-mono text-[10px] transition-colors", active === link.href ? "text-accent" : "text-subtle group-hover:text-accent")}>0{i + 1}</span>
                   {link.label}
                   {active === link.href && (
                     <motion.span
@@ -96,13 +97,15 @@ export function Navbar() {
             <a
               href={SITE.resumePath}
               download
-              className="link-underline text-sm text-muted transition-colors hover:text-foreground"
+              className="link-underline text-sm text-muted transition-colors hover:text-accent"
             >
               Résumé
             </a>
-            <a href="#contact" className="btn-solid !px-5 !py-2.5">
-              Let&apos;s talk
-            </a>
+            <Magnetic>
+              <a href="#contact" className="btn-solid !px-5 !py-2.5">
+                Let&apos;s talk
+              </a>
+            </Magnetic>
           </div>
 
           <button
@@ -154,7 +157,7 @@ export function Navbar() {
                     className="flex items-baseline justify-between py-5 font-serif text-5xl"
                   >
                     {link.label}
-                    <span className="font-mono text-xs text-subtle">0{i + 1}</span>
+                    <span className="font-mono text-xs text-accent">0{i + 1}</span>
                   </a>
                 </motion.li>
               ))}
