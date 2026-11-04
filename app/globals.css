@@ -35,17 +35,6 @@ html {
   initial-value: 0px;
 }
 
-/* Custom cursor (enabled from JS on fine pointers only). Text fields keep the caret. */
-html.custom-cursor,
-html.custom-cursor * {
-  cursor: none !important;
-}
-
-html.custom-cursor input,
-html.custom-cursor textarea {
-  cursor: text !important;
-}
-
 body {
   background-color: var(--background);
   color: var(--foreground);

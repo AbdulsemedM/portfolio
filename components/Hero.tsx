@@ -5,7 +5,6 @@ import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-mot
 import { SITE } from "@/lib/constants";
 import { stats } from "@/data/stats";
 import { EASE_OUT_EXPO, RevealLine } from "@/components/ui/FadeIn";
-import { LocalTime } from "@/components/ui/LocalTime";
 import { Odometer } from "@/components/ui/Odometer";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -115,10 +114,9 @@ export function Hero() {
         >
           <span className="label flex items-center gap-2.5 text-foreground/80">
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
-            Open to co-founding &amp; select projects
+            Available for select projects
           </span>
-          <span className="label hidden sm:inline">{SITE.location}</span>
-          <LocalTime className="label" />
+          <span className="label">{SITE.location}</span>
         </motion.div>
 
         <div className="flex flex-1 flex-col justify-center py-12 md:py-14">
@@ -151,7 +149,7 @@ export function Hero() {
                 fintech, commerce, education and logistics
               </span>
               {" "}— mobile and web, architecture to launch, with the ownership of
-              someone who intends to build companies, not just features.
+              someone who treats every product as their own.
             </motion.p>
 
             <motion.div

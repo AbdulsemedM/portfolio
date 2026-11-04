@@ -2,20 +2,18 @@ export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://abdulsemedm.vercel.app").replace(/\/$/, ""),
   name: "Abdulsemed Mussema",
   firstName: "Abdulsemed",
-  title: "Senior Software Engineer & Co-founder",
+  title: "Senior Software Engineer",
   shortTitle: "Senior Software Engineer",
-  tagline: "Aspiring Co-founder",
   email: "abdumussema22@gmail.com",
   phone: "+251 94 651 4836",
   github: "https://github.com/AbdulsemedM",
   linkedin: "https://www.linkedin.com/in/abdulsemedm",
   location: "Addis Ababa, Ethiopia",
-  timeZone: "Africa/Addis_Ababa",
   resumePath: "/resume.pdf",
 } as const;
 
 export const SEO = {
-  title: "Abdulsemed Mussema — Senior Software Engineer & Co-founder",
+  title: "Abdulsemed Mussema — Senior Software Engineer",
   description:
     "Portfolio of Abdulsemed Mussema, Senior Software Engineer specializing in Flutter, React, Firebase, payment integrations, and cloud-native apps.",
   keywords: [

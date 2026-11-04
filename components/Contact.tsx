@@ -115,7 +115,6 @@ export function Contact() {
                 href={`mailto:${SITE.email}`}
                 className="group block"
                 aria-label={`Email ${SITE.email}`}
-                data-cursor="Write"
               >
                 <RotatingBadge text="Let's build something ✦ Say hello ✦ " center="↗" className="h-40 w-40" />
               </a>
@@ -124,8 +123,8 @@ export function Contact() {
         </div>
 
         <FadeIn delay={0.15} className="mt-10 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-          I&apos;m exploring co-founding opportunities and a few select engagements.
-          Investors, founders and teams with a hard problem — I&apos;d love to hear from you.
+          I&apos;m taking on a few select engagements. Founders and teams with a
+          hard problem worth solving — I&apos;d love to hear from you.
         </FadeIn>
 
         <div className="mt-16 grid gap-16 lg:grid-cols-12 lg:gap-8">
@@ -170,7 +169,6 @@ export function Contact() {
                   href={SITE.resumePath}
                   download
                   className="group flex items-center justify-between py-4 text-lg transition-[color,padding] duration-500 ease-out-expo hover:pl-2 hover:text-accent"
-                  data-cursor="PDF"
                 >
                   Résumé (PDF)
                   <span className="transition-transform duration-500 ease-out-expo group-hover:translate-y-0.5">↓</span>

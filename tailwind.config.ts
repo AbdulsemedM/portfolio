@@ -32,7 +32,6 @@ const config: Config = {
         "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       animation: {
-        marquee: "marquee 40s linear infinite",
         "pulse-dot": "pulse-dot 2.4s ease-out infinite",
         "spin-slow": "spin 16s linear infinite",
         "float-a": "float-a 18s ease-in-out infinite",
@@ -40,10 +39,6 @@ const config: Config = {
         bob: "bob 5s ease-in-out infinite",
       },
       keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
         "pulse-dot": {
           "0%": { boxShadow: "0 0 0 0 rgba(229, 132, 79, 0.55)" },
           "70%": { boxShadow: "0 0 0 8px rgba(229, 132, 79, 0)" },

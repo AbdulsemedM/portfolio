@@ -3,7 +3,6 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ScrollWords } from "@/components/ui/ScrollWords";
 import { RotatingBadge } from "@/components/ui/RotatingBadge";
-import { LocalTime } from "@/components/ui/LocalTime";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 const PRINCIPLES = [
@@ -24,12 +23,7 @@ const PRINCIPLES = [
 const FACTS: { label: string; value: React.ReactNode }[] = [
   {
     label: "Based in",
-    value: (
-      <>
-        {SITE.location}
-        <LocalTime className="mt-0.5 block font-mono text-xs text-muted" />
-      </>
-    ),
+    value: SITE.location,
   },
   { label: "Focus", value: "Fintech · Commerce · Education · Logistics" },
   { label: "Stack", value: "Flutter · Next.js · Node.js · Postgres" },
@@ -38,7 +32,7 @@ const FACTS: { label: string; value: React.ReactNode }[] = [
     value: (
       <span className="inline-flex items-center gap-2 text-accent">
         <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
-        Open to co-founding
+        Available for select projects
       </span>
     ),
   },
@@ -62,7 +56,7 @@ export function About() {
           index="01"
           eyebrow="About"
           title="Engineer by trade,"
-          emphasis="founder by intent."
+          emphasis="builder at heart."
         />
 
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
@@ -82,10 +76,9 @@ export function About() {
                     href="#contact"
                     className="group -mr-1 -mt-1 shrink-0 lg:-mr-12 lg:-mt-12"
                     aria-label="Jump to contact"
-                    data-cursor="Talk"
                   >
                     <RotatingBadge
-                      text="Open to co-founding ✦ Addis Ababa ✦ "
+                      text="Let's work together ✦ Addis Ababa ✦ "
                       center="↘"
                       className="h-24 w-24 md:h-32 md:w-32"
                     />
@@ -108,9 +101,9 @@ export function About() {
             <ScrollWords
               className="text-balance font-serif text-3xl leading-[1.2] text-foreground md:text-[2.6rem]"
               segments={[
-                { text: "I help teams turn ambitious ideas into reliable products — and I'm looking for the" },
-                { text: "right problem", accent: true },
-                { text: "to build a company around." },
+                { text: "I help teams turn ambitious ideas into reliable products — software that solves the" },
+                { text: "right problem,", accent: true },
+                { text: "built to last." },
               ]}
             />
 
