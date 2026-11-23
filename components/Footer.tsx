@@ -10,8 +10,6 @@ export function Footer() {
       <div className="container-page grid gap-8 text-sm text-muted md:grid-cols-12">
         <p className="md:col-span-4">
           &copy; {year} {SITE.name}
-          <br />
-          <span className="text-subtle">Designed &amp; built in Addis Ababa <span className="text-accent">✦</span></span>
         </p>
         <ul className="flex gap-6 md:col-span-8 md:justify-end">
           <li>

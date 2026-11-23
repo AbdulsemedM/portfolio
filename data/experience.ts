@@ -22,7 +22,7 @@ export const experience: ExperienceEntry[] = [
   {
     id: "cbo",
     type: "work",
-    title: "Software Engineer I",
+    title: "Senior Software Engineer I",
     organization: "Cooperative Bank of Oromia",
     period: "Sep 2023 – Present",
     description:

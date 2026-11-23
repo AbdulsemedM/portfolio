@@ -45,6 +45,11 @@ const media: Record<string, ProjectMedia> = {
     web: `${P}/ezac-web.webp`,
     tint: "#0b6b4f",
   },
+  "angler-trading": {
+    icon: `${P}/angler-trading-icon.webp`,
+    web: `${P}/angler-trading-web.webp`,
+    tint: "#4caf2a",
+  },
   "merchant-nation": { web: `${P}/merchant-nation-web.webp`, tint: "#1d6fe0" },
   "michu-mizan": { logo: `${P}/michu-mizan-logo.webp`, web: `${P}/michu-mizan-web.webp`, tint: "#13a3e3" },
   vsla: { logo: `${P}/vsla-logo.webp`, tint: "#e5844f" },
@@ -72,7 +77,7 @@ const media: Record<string, ProjectMedia> = {
   },
   "hudhud-delivery-driver": {
     icon: `${P}/hudhud-driver-icon.webp`,
-    shots: [1, 2, 3].map((n) => `${P}/hudhud-driver-${n}.webp`),
+    shots: [1, 2, 3, 4].map((n) => `${P}/hudhud-driver-${n}.webp`),
     tint: "#5a54b0",
   },
   "tina-driver": { icon: `${P}/tina-driver-icon.webp`, tint: "#f5b400" },
@@ -255,6 +260,17 @@ const list: Omit<Project, "media">[] = [
     ],
   },
   {
+    id: "angler-trading",
+    title: "Angler Trading",
+    company: "other",
+    companyLabel: "Angler Trading PLC",
+    description:
+      "Corporate site for an Addis Ababa trading house exporting Ethiopian fresh produce and pulses across the Horn of Africa and beyond — sector pages, an interactive trade-lane network, and quote requests.",
+    tags: ["Next.js", "React", "TailwindCSS", "SEO", "Dark Mode"],
+    links: [{ label: "Visit Site", url: "https://anglertrading.com/" }],
+    badge: "New",
+  },
+  {
     id: "abaystock",
     title: "AbayStock",
     company: "other",
@@ -341,6 +357,7 @@ const list: Omit<Project, "media">[] = [
 const ORDER = [
   "commercepal",
   "abaymart",
+  "angler-trading",
   "abaystock",
   "hudhud-delivery",
   "michu-mizan",
