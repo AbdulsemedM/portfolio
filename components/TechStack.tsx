@@ -54,7 +54,7 @@ export function TechStack() {
           emphasis="chosen with care."
           aside={
             <p className="max-w-sm text-muted">
-              Mobile, web, cloud and payments — including local rails like
+              Mobile, web, cloud and payments, including local rails like
               Telebirr and Chapa that most teams have never integrated.
             </p>
           }

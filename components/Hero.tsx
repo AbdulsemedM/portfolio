@@ -122,7 +122,7 @@ export function Hero() {
         <div className="flex flex-1 flex-col justify-center py-12 md:py-14">
           <motion.p {...fade(0.4)} className="label mb-8 flex items-center gap-3 text-accent">
             <span className="h-px w-8 bg-accent" />
-            {SITE.name} — {SITE.shortTitle}
+            {SITE.name} · {SITE.shortTitle}
           </motion.p>
 
           <h1 className="font-serif text-[15vw] leading-[0.88] tracking-tightest text-foreground sm:text-[12vw] lg:text-[9.5rem] xl:text-[11rem]">
@@ -148,7 +148,7 @@ export function Hero() {
               <span className="text-foreground underline decoration-accent/60 decoration-1 underline-offset-4">
                 fintech, commerce, education and logistics
               </span>
-              {" "}— mobile and web, architecture to launch, with the ownership of
+              . Mobile and web, architecture to launch, with the ownership of
               someone who treats every product as their own.
             </motion.p>
 

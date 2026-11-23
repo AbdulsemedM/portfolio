@@ -7,7 +7,7 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 const PRINCIPLES = [
   {
     title: "Ownership",
-    body: "I treat the product as mine — from the data model to the app-store listing to the 2 a.m. incident.",
+    body: "I treat the product as mine, from the data model to the app-store listing to the 2 a.m. incident.",
   },
   {
     title: "Pragmatism",
@@ -89,7 +89,7 @@ export function About() {
             <ScrollWords
               className="text-balance font-serif text-3xl leading-[1.2] text-foreground md:text-[2.6rem]"
               segments={[
-                { text: "I help teams turn ambitious ideas into reliable products — software that solves the" },
+                { text: "I help teams turn ambitious ideas into reliable products: software that solves the" },
                 { text: "right problem,", accent: true },
                 { text: "built to last." },
               ]}
@@ -104,8 +104,8 @@ export function About() {
                 parcels across Addis Ababa.
               </p>
               <p>
-                I work end-to-end — architecture, implementation, deployment and
-                iteration — and communicate like a partner, not a ticket-taker.
+                I work end-to-end (architecture, implementation, deployment and
+                iteration) and communicate like a partner, not a ticket-taker.
                 Fast, but never at the expense of work that holds up.
               </p>
             </FadeIn>

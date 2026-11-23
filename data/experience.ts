@@ -17,7 +17,7 @@ export const experience: ExperienceEntry[] = [
     organization: "Meri Technologies",
     period: "Mar 2026 – Present",
     description:
-      "Leading the engineering team while building full-stack products end to end — architecture, delivery, and hands-on development.",
+      "Leading the engineering team while building full-stack products end to end: architecture, delivery, and hands-on development.",
   },
   {
     id: "cbo",

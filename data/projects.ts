@@ -95,7 +95,7 @@ const list: Omit<Project, "media">[] = [
     company: "hudhud",
     companyLabel: "HudHud Corporation PLC",
     description:
-      "School management platform that connects parents, students, teachers and admins in one app — QR and location-verified attendance, marks, homework, timetables, online classes, notices, and in-app fee payments with a school wallet.",
+      "School management platform that connects parents, students, teachers and admins in one app, with QR and location-verified attendance, marks, homework, timetables, online classes, notices, and in-app fee payments with a school wallet.",
     tags: ["Flutter", "Firebase", "Push Notifications", "QR", "Payments"],
     links: [
       {
@@ -111,7 +111,7 @@ const list: Omit<Project, "media">[] = [
     company: "cbo",
     companyLabel: "Ethiopian Zakat & Awqaf Commission",
     description:
-      "Ethiopia's digital home for Zakat and Waqf — calculate zakat with precision, give to verified causes, endow money or land waqf, and follow the impact transparently. Mobile app in Amharic, Afaan Oromo, Somali, Arabic and English.",
+      "Ethiopia's digital home for Zakat and Waqf. Calculate zakat with precision, give to verified causes, endow money or land waqf, and follow the impact transparently. Mobile app in Amharic, Afaan Oromo, Somali, Arabic and English.",
     tags: ["Flutter", "Bloc", "Payments", "Maps", "5 Languages"],
     links: [{ label: "Visit Site", url: "https://ezaac.com/" }],
     badge: "New",
@@ -147,7 +147,7 @@ const list: Omit<Project, "media">[] = [
     company: "cbo",
     companyLabel: "Cooperative Bank of Oromia",
     description:
-      "Web platform for managing member finances, loans, and communications across local cooperatives — all in one secure place.",
+      "Web platform for managing member finances, loans, and communications across local cooperatives, all in one secure place.",
     tags: ["React", "Next.js", "Firebase", "TailwindCSS"],
     links: [
       {
@@ -265,7 +265,7 @@ const list: Omit<Project, "media">[] = [
     company: "other",
     companyLabel: "Angler Trading PLC",
     description:
-      "Corporate site for an Addis Ababa trading house exporting Ethiopian fresh produce and pulses across the Horn of Africa and beyond — sector pages, an interactive trade-lane network, and quote requests.",
+      "Corporate site for an Addis Ababa trading house exporting Ethiopian fresh produce and pulses across the Horn of Africa and beyond, with sector pages, an interactive trade-lane network, and quote requests.",
     tags: ["Next.js", "React", "TailwindCSS", "SEO", "Dark Mode"],
     links: [{ label: "Visit Site", url: "https://anglertrading.com/" }],
     badge: "New",
@@ -286,7 +286,7 @@ const list: Omit<Project, "media">[] = [
     company: "other",
     companyLabel: "AbayCRM",
     description:
-      "Bilingual (Amharic/English) CRM for Ethiopian retail and e-commerce teams — unifies online, app, showroom, and phone orders into one customer profile with sales pipelines, follow-ups, and a public REST API with webhooks.",
+      "Bilingual (Amharic/English) CRM for Ethiopian retail and e-commerce teams. Unifies online, app, showroom, and phone orders into one customer profile with sales pipelines, follow-ups, and a public REST API with webhooks.",
     tags: ["PostgreSQL", "Multi-tenant", "REST API", "Webhooks"],
     links: [{ label: "Visit Site", url: "https://abbaycrm.com/" }],
   },

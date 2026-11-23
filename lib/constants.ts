@@ -13,7 +13,7 @@ export const SITE = {
 } as const;
 
 export const SEO = {
-  title: "Abdulsemed Mussema — Senior Software Engineer",
+  title: "Abdulsemed Mussema · Senior Software Engineer",
   description:
     "Abdulsemed Mussema is a senior full-stack and mobile engineer in Addis Ababa, Ethiopia. He builds Flutter, React, Next.js, Angular and Vue apps with Node.js backends and payment integrations, and has shipped apps with 70K+ downloads.",
   keywords: [

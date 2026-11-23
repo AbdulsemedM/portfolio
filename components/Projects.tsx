@@ -179,7 +179,7 @@ export function Projects() {
           aside={
             <p className="max-w-sm text-muted">
               Shipped products across banking, faith-based finance, education, commerce and
-              logistics — most of them live in app stores today.
+              logistics. Most of them are live in app stores today.
             </p>
           }
         />
