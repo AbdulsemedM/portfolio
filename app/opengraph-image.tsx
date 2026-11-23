@@ -25,7 +25,7 @@ export default function OgImage() {
           style={{
             width: "80px",
             height: "4px",
-            background: "#e5844f",
+            background: "#b4532a",
             marginBottom: "40px",
           }}
         />

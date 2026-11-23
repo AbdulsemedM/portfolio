@@ -51,7 +51,7 @@ const media: Record<string, ProjectMedia> = {
   commercepal: {
     icon: `${P}/commercepal-icon.webp`,
     shots: [1, 2, 3].map((n) => `${P}/commercepal-${n}.webp`),
-    tint: "#f5c518",
+    tint: "#8a1252",
   },
   "hudhud-express": {
     icon: `${P}/hudhud-express-icon.webp`,
@@ -68,7 +68,7 @@ const media: Record<string, ProjectMedia> = {
   "hudhud-delivery": {
     icon: `${P}/hudhud-delivery-icon.webp`,
     shots: [1, 2, 3].map((n) => `${P}/hudhud-delivery-${n}.webp`),
-    tint: "#5a54b0",
+    tint: "#8b78e6",
   },
   "hudhud-delivery-driver": {
     icon: `${P}/hudhud-driver-icon.webp`,
@@ -98,7 +98,6 @@ const list: Omit<Project, "media">[] = [
         url: "https://play.google.com/store/apps/details?id=com.hudhud.campus",
       },
     ],
-    featured: true,
     badge: "New",
   },
   {
@@ -110,7 +109,6 @@ const list: Omit<Project, "media">[] = [
       "Ethiopia's digital home for Zakat and Waqf — calculate zakat with precision, give to verified causes, endow money or land waqf, and follow the impact transparently. Mobile app in Amharic, Afaan Oromo, Somali, Arabic and English.",
     tags: ["Flutter", "Bloc", "Payments", "Maps", "5 Languages"],
     links: [{ label: "Visit Site", url: "https://ezaac.com/" }],
-    featured: true,
     badge: "New",
   },
   {
@@ -339,7 +337,28 @@ const list: Omit<Project, "media">[] = [
   },
 ];
 
-export const projects: Project[] = list.map((p) => ({ ...p, media: media[p.id] }));
+/** Display order — anything not listed keeps its place after these. */
+const ORDER = [
+  "commercepal",
+  "abaymart",
+  "abaystock",
+  "hudhud-delivery",
+  "michu-mizan",
+  "ezac",
+  "merchant-nation",
+];
+
+/** Shown in the large showcase above the archive. */
+const FEATURED = new Set(["commercepal", "abaymart"]);
+
+const rank = (id: string) => {
+  const i = ORDER.indexOf(id);
+  return i === -1 ? ORDER.length : i;
+};
+
+export const projects: Project[] = [...list]
+  .sort((a, b) => rank(a.id) - rank(b.id))
+  .map((p) => ({ ...p, featured: FEATURED.has(p.id), media: media[p.id] }));
 
 export const companyGroups: { id: CompanyId; label: string }[] = [
   { id: "cbo", label: "Cooperative Bank of Oromia" },

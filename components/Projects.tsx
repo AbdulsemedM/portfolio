@@ -105,7 +105,7 @@ function Stage({ project }: { project: Project }) {
       )}
 
       {project.badge && (
-        <span className="absolute right-5 top-5 z-20 inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-background shadow-[0_0_30px_-4px_rgba(229,132,79,0.9)]">
+        <span className="absolute right-5 top-5 z-20 inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-background shadow-[0_0_30px_-4px_rgba(180,83,42,0.9)]">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-background" />
           {project.badge}
         </span>
@@ -165,7 +165,7 @@ export function Projects() {
       aria-labelledby="work-heading"
     >
       <div
-        className="pointer-events-none absolute right-0 top-40 h-[640px] w-[640px] translate-x-1/3 rounded-full bg-[radial-gradient(circle,rgba(229,132,79,0.1),transparent_65%)]"
+        className="pointer-events-none absolute right-0 top-40 h-[640px] w-[640px] translate-x-1/3 rounded-full bg-[radial-gradient(circle,rgba(180,83,42,0.1),transparent_65%)]"
         aria-hidden="true"
       />
 
@@ -229,7 +229,7 @@ export function Projects() {
                   {selected && (
                     <motion.span
                       layoutId="filter-pill"
-                      className="absolute inset-0 rounded-full bg-accent shadow-[0_0_24px_-6px_rgba(229,132,79,0.9)]"
+                      className="absolute inset-0 rounded-full bg-accent shadow-[0_0_24px_-6px_rgba(180,83,42,0.9)]"
                       transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
                     />
                   )}

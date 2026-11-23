@@ -17,7 +17,7 @@ function Spotlight() {
   const y = useMotionValue(30);
   const sx = useSpring(x, { stiffness: 60, damping: 20 });
   const sy = useSpring(y, { stiffness: 60, damping: 20 });
-  const background = useMotionTemplate`radial-gradient(640px circle at ${sx}% ${sy}%, rgba(229,132,79,0.2), transparent 70%)`;
+  const background = useMotionTemplate`radial-gradient(640px circle at ${sx}% ${sy}%, rgba(180,83,42,0.2), transparent 70%)`;
 
   useEffect(() => {
     const el = ref.current?.parentElement;
@@ -45,7 +45,7 @@ function Spotlight() {
 function Aurora() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div className="absolute -right-[15%] -top-[25%] h-[70vmax] w-[70vmax] animate-float-a rounded-full bg-[radial-gradient(circle,rgba(229,132,79,0.2),transparent_62%)]" />
+      <div className="absolute -right-[15%] -top-[25%] h-[70vmax] w-[70vmax] animate-float-a rounded-full bg-[radial-gradient(circle,rgba(180,83,42,0.2),transparent_62%)]" />
       <div className="absolute -bottom-[40%] -left-[20%] h-[60vmax] w-[60vmax] animate-float-b rounded-full bg-[radial-gradient(circle,rgba(242,180,140,0.1),transparent_60%)]" />
     </div>
   );
@@ -63,13 +63,13 @@ function Scribble() {
       <motion.path
         d="M3 16 C 60 6, 120 4, 180 9 S 270 18, 297 7"
         fill="none"
-        stroke="#e5844f"
+        stroke="#b4532a"
         strokeWidth="5"
         strokeLinecap="round"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
         transition={{ duration: 1.1, delay: 1.35, ease: EASE_OUT_EXPO }}
-        style={{ filter: "drop-shadow(0 0 8px rgba(229,132,79,0.6))" }}
+        style={{ filter: "drop-shadow(0 0 8px rgba(180,83,42,0.6))" }}
       />
     </svg>
   );

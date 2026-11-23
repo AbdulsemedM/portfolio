@@ -74,7 +74,7 @@ export function DrawLine({ className }: { className?: string }) {
   return (
     <motion.span
       aria-hidden="true"
-      className={cn("absolute -top-px left-0 h-px w-24 origin-left bg-accent shadow-[0_0_10px_rgba(229,132,79,0.8)]", className)}
+      className={cn("absolute -top-px left-0 h-px w-24 origin-left bg-accent shadow-[0_0_10px_rgba(180,83,42,0.8)]", className)}
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, margin: "-60px" }}

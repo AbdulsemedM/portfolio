@@ -34,7 +34,7 @@ export function ProjectIcon({ project, className }: { project: Project; classNam
     <span
       className={cn(
         base,
-        "grid place-items-center bg-gradient-to-br from-accent via-[#c9622f] to-[#6e2a0b] font-serif text-background",
+        "grid place-items-center bg-gradient-to-br from-accent via-[#943f1b] to-[#5a240a] font-serif text-background",
         className
       )}
     >
@@ -113,7 +113,7 @@ export function WebFrame({
 }
 
 /** Soft brand-coloured light behind a project's media. */
-export function tintGlow(tint = "#e5844f", strength = "55", base?: string): CSSProperties {
-  const glow = `radial-gradient(circle at 50% 65%, ${tint}${strength}, transparent 62%), radial-gradient(circle at 50% 120%, rgba(229,132,79,0.25), transparent 60%)`;
+export function tintGlow(tint = "#b4532a", strength = "55", base?: string): CSSProperties {
+  const glow = `radial-gradient(circle at 50% 65%, ${tint}${strength}, transparent 62%), radial-gradient(circle at 50% 120%, rgba(180,83,42,0.25), transparent 60%)`;
   return { background: base ? `${glow}, ${base}` : glow };
 }

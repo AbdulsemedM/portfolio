@@ -1,8 +1,8 @@
 import {
-  SiDart, SiDocker, SiFigma, SiFirebase, SiFlutter, SiGit,
+  SiAngular, SiClaude, SiDart, SiDocker, SiFigma, SiFirebase, SiFlutter, SiGit,
   SiGithubactions, SiGo, SiMongodb, SiNextdotjs, SiNodedotjs,
   SiOpenjdk, SiPaypal, SiPostgresql, SiPython, SiReact, SiSqlite,
-  SiStripe, SiTailwindcss,
+  SiStripe, SiTailwindcss, SiVuedotjs,
 } from "react-icons/si";
 import { FaAws } from "react-icons/fa";
 import type { IconType } from "react-icons";
@@ -30,6 +30,7 @@ function WalletIcon({ className, style }: { className?: string; style?: React.CS
 
 const iconMap: Record<TechIconId, IconType | typeof CursorIcon | typeof WalletIcon> = {
   flutter: SiFlutter, dart: SiDart, react: SiReact, nextjs: SiNextdotjs,
+  angular: SiAngular, vue: SiVuedotjs, claude: SiClaude,
   tailwindcss: SiTailwindcss, nodejs: SiNodedotjs, go: SiGo, python: SiPython,
   java: SiOpenjdk, postgresql: SiPostgresql, mongodb: SiMongodb,
   firebase: SiFirebase, sqlite: SiSqlite, aws: FaAws, docker: SiDocker,

@@ -49,7 +49,7 @@ export function FooterWordmark({ text }: { text: string }) {
         {text}
       </p>
       <p
-        className={`${type} absolute inset-0 bg-gradient-to-b from-accent-soft via-accent to-[#9a3f12] bg-clip-text text-transparent`}
+        className={`${type} absolute inset-0 bg-gradient-to-b from-accent-soft via-accent to-[#74300f] bg-clip-text text-transparent`}
         style={{
           WebkitMaskImage:
             "radial-gradient(circle var(--r) at var(--mx, 50%) var(--my, 50%), black 0%, rgba(0,0,0,0.6) 40%, transparent 100%)",

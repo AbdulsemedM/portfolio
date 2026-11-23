@@ -11,6 +11,15 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
+    id: "meri",
+    type: "work",
+    title: "Full-Stack Developer & Tech Manager",
+    organization: "Meri Technologies",
+    period: "Mar 2026 – Present",
+    description:
+      "Leading the engineering team while building full-stack products end to end — architecture, delivery, and hands-on development.",
+  },
+  {
     id: "cbo",
     type: "work",
     title: "Software Engineer I",
@@ -26,7 +35,7 @@ export const experience: ExperienceEntry[] = [
     organization: "HudHud Corporation PLC",
     period: "Jan 2023 – Present",
     description:
-      "Shipping e-commerce and logistics products with 50K+ downloads, real-time tracking, and payment integrations.",
+      "Shipping e-commerce and logistics products with 70K+ downloads, real-time tracking, and payment integrations.",
   },
   {
     id: "education",

@@ -4,7 +4,6 @@ import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { DrawLine, EASE_OUT_EXPO, FadeIn, RevealLine } from "@/components/ui/FadeIn";
 import { Magnetic } from "@/components/ui/Magnetic";
-import { RotatingBadge } from "@/components/ui/RotatingBadge";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
@@ -39,8 +38,8 @@ function Sparks() {
 }
 
 const CHANNELS = [
-  { label: "LinkedIn", href: SITE.linkedin },
   { label: "GitHub", href: SITE.github },
+  { label: "LinkedIn", href: SITE.linkedin },
 ];
 
 export function Contact() {
@@ -87,7 +86,7 @@ export function Contact() {
       aria-labelledby="contact-heading"
     >
       <div
-        className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[800px] w-[1200px] -translate-x-1/2 animate-float-b rounded-full bg-[radial-gradient(ellipse,rgba(229,132,79,0.16),transparent_65%)]"
+        className="pointer-events-none absolute -bottom-1/2 left-1/2 h-[800px] w-[1200px] -translate-x-1/2 animate-float-b rounded-full bg-[radial-gradient(ellipse,rgba(180,83,42,0.16),transparent_65%)]"
         aria-hidden="true"
       />
 
@@ -108,18 +107,6 @@ export function Contact() {
               worth <span className="italic text-gradient-accent">building?</span>
             </RevealLine>
           </h2>
-
-          <FadeIn delay={0.3} className="absolute right-0 top-0 hidden lg:block">
-            <Magnetic strength={0.4}>
-              <a
-                href={`mailto:${SITE.email}`}
-                className="group block"
-                aria-label={`Email ${SITE.email}`}
-              >
-                <RotatingBadge text="Let's build something ✦ Say hello ✦ " center="↗" className="h-40 w-40" />
-              </a>
-            </Magnetic>
-          </FadeIn>
         </div>
 
         <FadeIn delay={0.15} className="mt-10 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
@@ -178,7 +165,7 @@ export function Contact() {
           </FadeIn>
 
           <FadeIn delay={0.3} className="lg:col-span-6 lg:col-start-7">
-            <SpotlightCard className="rounded-sm border border-line bg-surface/60 backdrop-blur-sm transition-[border-color,box-shadow] duration-500 focus-within:border-accent/50 focus-within:shadow-[0_0_80px_-30px_rgba(229,132,79,0.6)]">
+            <SpotlightCard className="rounded-sm border border-line bg-surface/60 backdrop-blur-sm transition-[border-color,box-shadow] duration-500 focus-within:border-accent/50 focus-within:shadow-[0_0_80px_-30px_rgba(180,83,42,0.6)]">
             <form onSubmit={handleSubmit} noValidate className="p-6 md:p-10">
               <p className="label mb-8">Or leave a note</p>
               <div className="grid gap-8 md:grid-cols-2">

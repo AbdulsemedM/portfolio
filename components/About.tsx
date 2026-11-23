@@ -2,7 +2,6 @@ import { SITE, SECTION_IDS } from "@/lib/constants";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ScrollWords } from "@/components/ui/ScrollWords";
-import { RotatingBadge } from "@/components/ui/RotatingBadge";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 
 const PRINCIPLES = [
@@ -46,7 +45,7 @@ export function About() {
       aria-labelledby="about-heading"
     >
       <div
-        className="pointer-events-none absolute left-0 top-1/3 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(229,132,79,0.1),transparent_65%)]"
+        className="pointer-events-none absolute left-0 top-1/3 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(180,83,42,0.1),transparent_65%)]"
         aria-hidden="true"
       />
 
@@ -72,17 +71,6 @@ export function About() {
                     </p>
                     <p className="mt-2 text-sm text-muted">{SITE.shortTitle}</p>
                   </div>
-                  <a
-                    href="#contact"
-                    className="group -mr-1 -mt-1 shrink-0 lg:-mr-12 lg:-mt-12"
-                    aria-label="Jump to contact"
-                  >
-                    <RotatingBadge
-                      text="Let's work together ✦ Addis Ababa ✦ "
-                      center="↘"
-                      className="h-24 w-24 md:h-32 md:w-32"
-                    />
-                  </a>
                 </div>
 
                 <dl className="mt-8 border-t border-line">
@@ -111,7 +99,7 @@ export function About() {
               <p>
                 Over four years I&apos;ve shipped banking platforms for the{" "}
                 <span className="text-foreground">Cooperative Bank of Oromia</span>, consumer
-                apps with <span className="text-accent">50K+ downloads</span>, a digital home for
+                apps with <span className="text-accent">70K+ downloads</span>, a digital home for
                 Ethiopia&apos;s Zakat &amp; Awqaf Commission, and logistics systems that move real
                 parcels across Addis Ababa.
               </p>

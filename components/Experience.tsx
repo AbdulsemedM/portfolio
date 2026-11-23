@@ -31,7 +31,7 @@ export function Experience() {
           {/* The timeline rail, and the ember that fills it as you scroll. */}
           <div className="absolute bottom-0 left-[7px] top-0 w-px bg-line md:left-[11px]" aria-hidden="true" />
           <motion.div
-            className="absolute bottom-0 left-[7px] top-0 w-px origin-top bg-gradient-to-b from-accent via-accent to-accent-soft shadow-[0_0_12px_rgba(229,132,79,0.9)] md:left-[11px]"
+            className="absolute bottom-0 left-[7px] top-0 w-px origin-top bg-gradient-to-b from-accent via-accent to-accent-soft shadow-[0_0_12px_rgba(180,83,42,0.9)] md:left-[11px]"
             style={{ scaleY }}
             aria-hidden="true"
           />
@@ -48,7 +48,7 @@ export function Experience() {
                   >
                     <motion.span
                       className={
-                        "h-[7px] w-[7px] rounded-full bg-accent shadow-[0_0_14px_rgba(229,132,79,1)] " +
+                        "h-[7px] w-[7px] rounded-full bg-accent shadow-[0_0_14px_rgba(180,83,42,1)] " +
                         (current ? "animate-pulse-dot" : "")
                       }
                       initial={{ scale: 0 }}

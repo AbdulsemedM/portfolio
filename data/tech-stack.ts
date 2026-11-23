@@ -2,6 +2,8 @@ export type TechIconId =
   | "flutter"
   | "dart"
   | "react"
+  | "angular"
+  | "vue"
   | "nextjs"
   | "tailwindcss"
   | "nodejs"
@@ -15,6 +17,7 @@ export type TechIconId =
   | "aws"
   | "docker"
   | "githubactions"
+  | "claude"
   | "figma"
   | "cursor"
   | "git"
@@ -49,6 +52,8 @@ export const techStack: TechCategory[] = [
     items: [
       { name: "React", icon: "react" },
       { name: "Next.js", icon: "nextjs" },
+      { name: "Angular", icon: "angular" },
+      { name: "Vue", icon: "vue" },
       { name: "TailwindCSS", icon: "tailwindcss" },
     ],
   },
@@ -95,6 +100,7 @@ export const techStack: TechCategory[] = [
     id: "tools",
     label: "Tools",
     items: [
+      { name: "Claude", icon: "claude" },
       { name: "Figma", icon: "figma" },
       { name: "Cursor", icon: "cursor" },
       { name: "Git", icon: "git" },

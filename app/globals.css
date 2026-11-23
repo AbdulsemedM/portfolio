@@ -5,13 +5,13 @@
 :root {
   --background: #0b0a09;
   --foreground: #ede9e3;
-  --accent: #e5844f;
+  --accent: #b4532a;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-  scrollbar-color: rgba(229, 132, 79, 0.55) var(--background);
+  scrollbar-color: rgba(180, 83, 42, 0.55) var(--background);
 }
 
 ::-webkit-scrollbar {
@@ -23,7 +23,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #e5844f, #f2b48c);
+  background: linear-gradient(to bottom, #b4532a, #d98a66);
   border: 3px solid var(--background);
   border-radius: 999px;
 }
@@ -88,7 +88,7 @@ body::after {
   }
 
   .btn-solid {
-    @apply btn relative isolate overflow-hidden bg-accent text-background shadow-[0_0_0_0_rgba(229,132,79,0)] hover:bg-accent-soft hover:shadow-[0_10px_40px_-10px_rgba(229,132,79,0.75)];
+    @apply btn relative isolate overflow-hidden bg-accent text-background shadow-[0_0_0_0_rgba(180,83,42,0)] hover:bg-accent-soft hover:shadow-[0_10px_40px_-10px_rgba(180,83,42,0.75)];
   }
 
   /* A sheen of light that sweeps across the button on hover. */
@@ -127,7 +127,7 @@ body::after {
 
   /* Ember gradient text that slowly pans — the site's signature emphasis. */
   .text-gradient-accent {
-    background-image: linear-gradient(100deg, #e5844f 0%, #f2b48c 25%, #e5844f 50%, #c9622f 75%, #e5844f 100%);
+    background-image: linear-gradient(100deg, #b4532a 0%, #d98a66 25%, #b4532a 50%, #943f1b 75%, #b4532a 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;

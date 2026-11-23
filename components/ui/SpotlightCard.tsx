@@ -34,7 +34,7 @@ export function SpotlightCard({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover/spot:opacity-100"
         style={{
-          background: `radial-gradient(${size}px circle at var(--mx, 50%) var(--my, 50%), rgba(229,132,79,${strength}), transparent 65%)`,
+          background: `radial-gradient(${size}px circle at var(--mx, 50%) var(--my, 50%), rgba(180,83,42,${strength}), transparent 65%)`,
         }}
       />
       {children}

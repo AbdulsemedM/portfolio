@@ -17,8 +17,8 @@ const config: Config = {
         subtle: "#5c5852",
         line: "rgba(237, 233, 227, 0.09)",
         "line-strong": "rgba(237, 233, 227, 0.18)",
-        accent: "#e5844f",
-        "accent-soft": "#f2b48c",
+        accent: "#b4532a",
+        "accent-soft": "#d98a66",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
@@ -33,16 +33,15 @@ const config: Config = {
       },
       animation: {
         "pulse-dot": "pulse-dot 2.4s ease-out infinite",
-        "spin-slow": "spin 16s linear infinite",
         "float-a": "float-a 18s ease-in-out infinite",
         "float-b": "float-b 22s ease-in-out infinite",
         bob: "bob 5s ease-in-out infinite",
       },
       keyframes: {
         "pulse-dot": {
-          "0%": { boxShadow: "0 0 0 0 rgba(229, 132, 79, 0.55)" },
-          "70%": { boxShadow: "0 0 0 8px rgba(229, 132, 79, 0)" },
-          "100%": { boxShadow: "0 0 0 0 rgba(229, 132, 79, 0)" },
+          "0%": { boxShadow: "0 0 0 0 rgba(180, 83, 42, 0.55)" },
+          "70%": { boxShadow: "0 0 0 8px rgba(180, 83, 42, 0)" },
+          "100%": { boxShadow: "0 0 0 0 rgba(180, 83, 42, 0)" },
         },
         "float-a": {
           "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
