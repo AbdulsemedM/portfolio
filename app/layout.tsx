@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import { SEO, SITE } from "@/lib/constants";
+import { buildStructuredData } from "@/lib/structured-data";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
 // Fonts are self-hosted (latin subset, from Google Fonts) rather than loaded via
@@ -55,6 +56,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: SITE.name,
   },
+  category: "technology",
+  formatDetection: { email: false, telephone: false, address: false },
   twitter: {
     card: "summary_large_image",
     title: SEO.title,
@@ -63,28 +66,20 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
     verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
   }),
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: SITE.name,
-  url: SITE.url,
-  jobTitle: SITE.shortTitle,
-  email: `mailto:${SITE.email}`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Addis Ababa",
-    addressCountry: "ET",
-  },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Jimma University" },
-  sameAs: [SITE.github, SITE.linkedin],
-  knowsAbout: ["Flutter", "React", "Next.js", "Node.js", "Firebase", "Payment integrations", "Fintech"],
-};
+const structuredData = buildStructuredData();
 
 export default function RootLayout({
   children,
@@ -101,7 +96,7 @@ export default function RootLayout({
         {children}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
         {GA_ID && (
           <>
