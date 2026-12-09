@@ -155,7 +155,7 @@ export function Contact() {
               <li className="border-b border-line">
                 <a
                   href={SITE.resumePath}
-                  download
+                  download={SITE.resumeFileName}
                   className="group flex items-center justify-between py-4 text-lg transition-[color,padding] duration-500 ease-out-expo hover:pl-2 hover:text-accent"
                 >
                   Résumé (PDF)

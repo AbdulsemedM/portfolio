@@ -25,7 +25,7 @@ export const experience: ExperienceEntry[] = [
       "Leading the engineering team while building full-stack products end to end: architecture, delivery, and hands-on development.",
     highlights: [
       "Lead a team of 6 engineers across mobile, web and backend", // estimate
-      "Shipped 3 client products in the first 9 months", // estimate
+      "Shipped AbayStock, AbayCRM and AbayMart across web and mobile",
       "Introduced code review and CI/CD, taking releases from days to under an hour", // estimate
     ],
   },
@@ -50,9 +50,9 @@ export const experience: ExperienceEntry[] = [
     organization: "HudHud Corporation PLC",
     period: "Jan 2023 – Present",
     description:
-      "Shipping e-commerce and logistics products with 70K+ downloads, real-time tracking, and payment integrations.",
+      "Shipping commerce, education and logistics apps with real-time tracking and payment integrations.",
     highlights: [
-      "Built 6 apps with 70K+ downloads combined; CommercePal alone passed 50K on Google Play",
+      "Built 5 apps across commerce, education and logistics; CommercePal alone passed 50K downloads on Google Play",
       "Integrated Telebirr, Chapa and Stripe, handling thousands of orders a month", // estimate
       "Real-time tracking for courier and delivery fleets over Socket.io and maps",
     ],

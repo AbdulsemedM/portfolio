@@ -1,4 +1,4 @@
-export type CompanyId = "cbo" | "hudhud" | "other";
+export type CompanyId = "cbo" | "hudhud" | "meri" | "other";
 
 export interface ProjectLink {
   label: string;
@@ -246,8 +246,8 @@ const list: Omit<Project, "media">[] = [
   {
     id: "abaymart",
     title: "AbayMart",
-    company: "hudhud",
-    companyLabel: "HudHud Corporation PLC",
+    company: "meri",
+    companyLabel: "Meri Technologies PLC",
     description:
       "Customer shopping app with Telebirr payments, order tracking, and in-app chat.",
     tags: ["Flutter", "Firebase", "Telebirr", "Node.js"],
@@ -273,8 +273,8 @@ const list: Omit<Project, "media">[] = [
   {
     id: "abaystock",
     title: "AbayStock",
-    company: "other",
-    companyLabel: "AbayStock",
+    company: "meri",
+    companyLabel: "Meri Technologies PLC",
     description:
       "Multi-vendor inventory platform with live SKU visibility across warehouses, role-based access, barcode workflows, and purchase-to-fulfillment stock tracking.",
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Inventory"],
@@ -283,8 +283,8 @@ const list: Omit<Project, "media">[] = [
   {
     id: "abaycrm",
     title: "AbayCRM",
-    company: "other",
-    companyLabel: "AbayCRM",
+    company: "meri",
+    companyLabel: "Meri Technologies PLC",
     description:
       "Bilingual (Amharic/English) CRM for Ethiopian retail and e-commerce teams. Unifies online, app, showroom, and phone orders into one customer profile with sales pipelines, follow-ups, and a public REST API with webhooks.",
     tags: ["PostgreSQL", "Multi-tenant", "REST API", "Webhooks"],
@@ -380,5 +380,6 @@ export const projects: Project[] = [...list]
 export const companyGroups: { id: CompanyId; label: string }[] = [
   { id: "cbo", label: "Cooperative Bank of Oromia" },
   { id: "hudhud", label: "HudHud Corporation PLC" },
+  { id: "meri", label: "Meri Technologies PLC" },
   { id: "other", label: "Independent & Clients" },
 ];

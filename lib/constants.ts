@@ -10,6 +10,8 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/abdulsemedm",
   location: "Addis Ababa, Ethiopia",
   resumePath: "/resume.pdf",
+  /** Name the file gets when downloaded: recruiters keep dozens of "resume.pdf". */
+  resumeFileName: "Abdulsemed-Mussema-Senior-Software-Engineer.pdf",
 } as const;
 
 export const SEO = {

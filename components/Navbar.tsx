@@ -96,7 +96,7 @@ export function Navbar() {
           <div className="hidden items-center gap-5 md:flex">
             <a
               href={SITE.resumePath}
-              download
+              download={SITE.resumeFileName}
               className="link-underline text-sm text-muted transition-colors hover:text-accent"
             >
               Résumé
@@ -164,7 +164,7 @@ export function Navbar() {
             </ul>
 
             <div className="container-page mt-auto flex flex-col gap-3 pb-10">
-              <a href={SITE.resumePath} download className="btn-outline">
+              <a href={SITE.resumePath} download={SITE.resumeFileName} className="btn-outline">
                 Download résumé
               </a>
               <a href={`mailto:${SITE.email}`} className="btn-solid">

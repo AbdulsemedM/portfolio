@@ -188,7 +188,7 @@ export function Hero() {
               </Magnetic>
               <a
                 href={SITE.resumePath}
-                download
+                download={SITE.resumeFileName}
                 className="link-underline self-center px-2 text-sm text-muted transition-colors hover:text-accent"
               >
                 Download résumé
