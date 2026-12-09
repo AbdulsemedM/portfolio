@@ -15,7 +15,7 @@ export const SITE = {
 export const SEO = {
   title: "Abdulsemed Mussema · Senior Software Engineer",
   description:
-    "Abdulsemed Mussema is a senior full-stack and mobile engineer in Addis Ababa, Ethiopia. He builds Flutter, React, Next.js, Angular and Vue apps with Node.js backends and payment integrations, and has shipped apps with 70K+ downloads.",
+    "Abdulsemed Mussema is a senior full-stack and mobile engineer in Addis Ababa, Ethiopia. He builds Flutter, React, Next.js, Angular and Vue apps with Node.js backends and payment integrations, has shipped apps with 70K+ downloads, and is the author of SyncLane, an open-source offline-first sync engine for Flutter on pub.dev.",
   keywords: [
     "Abdulsemed Mussema",
     "Senior Software Engineer",
@@ -33,6 +33,10 @@ export const SEO = {
     "E-commerce app developer",
     "Payment integration Telebirr Chapa",
     "Hire software engineer Ethiopia",
+    "SyncLane",
+    "Flutter offline-first sync",
+    "Dart package author",
+    "Open-source Flutter library",
   ],
 } as const;
 
@@ -40,6 +44,7 @@ export const SECTION_IDS = {
   about: "about",
   capabilities: "capabilities",
   projects: "work",
+  openSource: "open-source",
   experience: "experience",
   contact: "contact",
 } as const;
@@ -47,6 +52,7 @@ export const SECTION_IDS = {
 export const NAV_LINKS = [
   { label: "About", href: `#${SECTION_IDS.about}` },
   { label: "Work", href: `#${SECTION_IDS.projects}` },
+  { label: "Open source", href: `#${SECTION_IDS.openSource}` },
   { label: "Experience", href: `#${SECTION_IDS.experience}` },
   { label: "Contact", href: `#${SECTION_IDS.contact}` },
 ] as const;

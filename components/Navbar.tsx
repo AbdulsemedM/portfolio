@@ -69,7 +69,7 @@ export function Navbar() {
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent transition-transform duration-500 group-hover:scale-150" />
           </a>
 
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((link, i) => (
               <li key={link.href}>
                 <a
@@ -109,7 +109,7 @@ export function Navbar() {
           </div>
 
           <button
-            className="label -mr-2 p-2 text-foreground md:hidden"
+            className="label -mr-2 p-2 text-foreground lg:hidden"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
             aria-expanded={mobileOpen}
@@ -126,7 +126,7 @@ export function Navbar() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
-            className="fixed inset-0 z-[60] flex flex-col bg-surface md:hidden"
+            className="fixed inset-0 z-[60] flex flex-col bg-surface lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"

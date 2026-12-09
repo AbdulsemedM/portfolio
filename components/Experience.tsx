@@ -21,7 +21,7 @@ export function Experience() {
       <div className="container-page">
         <SectionHeading
           id="experience-heading"
-          index="04"
+          index="05"
           eyebrow="Experience"
           title="Where the work"
           emphasis="has happened."
@@ -85,10 +85,23 @@ export function Experience() {
                       </h3>
                       <p className="mt-1 text-foreground/80">{entry.title}</p>
                     </div>
-                    {entry.description && (
-                      <p className="max-w-md leading-relaxed text-muted md:col-span-5 md:pt-2">
-                        {entry.description}
-                      </p>
+                    {(entry.description || entry.highlights) && (
+                      <div className="max-w-md md:col-span-5 md:pt-2">
+                        {entry.description && <p className="leading-relaxed text-muted">{entry.description}</p>}
+                        {entry.highlights && (
+                          <ul className="mt-4 space-y-2.5">
+                            {entry.highlights.map((h) => (
+                              <li key={h} className="flex gap-3 text-[15px] leading-snug text-foreground/85">
+                                <span
+                                  className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-accent transition-transform duration-500 group-hover:scale-150"
+                                  aria-hidden="true"
+                                />
+                                <span>{h}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
                     )}
                   </FadeIn>
                 </li>

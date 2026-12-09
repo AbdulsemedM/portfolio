@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
-import { SITE } from "@/lib/constants";
+import { SECTION_IDS, SITE } from "@/lib/constants";
+import { synclane } from "@/data/open-source";
 import { stats } from "@/data/stats";
 import { EASE_OUT_EXPO, RevealLine } from "@/components/ui/FadeIn";
 import { Odometer } from "@/components/ui/Odometer";
@@ -114,12 +115,28 @@ export function Hero() {
         >
           <span className="label flex items-center gap-2.5 text-foreground/80">
             <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
-            Available for select projects
+            Open to senior roles · remote or relocation
           </span>
           <span className="label">{SITE.location}</span>
         </motion.div>
 
         <div className="flex flex-1 flex-col justify-center py-12 md:py-14">
+          <motion.a
+            {...fade(0.35)}
+            href={`#${SECTION_IDS.openSource}`}
+            className="group mb-8 inline-flex w-fit items-center gap-3 rounded-full border border-line-strong bg-surface/60 py-1.5 pl-1.5 pr-4 text-sm text-muted backdrop-blur transition-colors duration-500 hover:border-accent/60 hover:text-foreground"
+          >
+            <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-background">
+              New
+            </span>
+            <span>
+              <span className="text-foreground">SyncLane {synclane.version}</span> is live on pub.dev
+            </span>
+            <span className="text-accent transition-transform duration-500 ease-out-expo group-hover:translate-x-1">
+              →
+            </span>
+          </motion.a>
+
           <motion.p {...fade(0.4)} className="label mb-8 flex items-center gap-3 text-accent">
             <span className="h-px w-8 bg-accent" />
             {SITE.name} · {SITE.shortTitle}
@@ -169,23 +186,41 @@ export function Hero() {
                   Start a conversation
                 </a>
               </Magnetic>
+              <a
+                href={SITE.resumePath}
+                download
+                className="link-underline self-center px-2 text-sm text-muted transition-colors hover:text-accent"
+              >
+                Download résumé
+              </a>
             </motion.div>
           </div>
         </div>
 
-        <motion.ul {...fade(1.15)} className="grid border-t border-line sm:grid-cols-3">
+        <motion.ul {...fade(1.15)} className="grid grid-cols-2 border-t border-line lg:grid-cols-4">
           {stats.map((stat, i) => (
             <li
               key={stat.id}
-              className={cn(i > 0 && "border-t border-line sm:border-l sm:border-t-0")}
+              className={cn(
+                "border-line",
+                i % 2 === 1 && "border-l",
+                i >= 2 && "border-t lg:border-t-0",
+                i === 2 && "lg:border-l"
+              )}
             >
-              <SpotlightCard className="h-full overflow-hidden py-6 sm:px-6 md:px-8 md:py-8">
+              <SpotlightCard
+                className={cn(
+                  "h-full overflow-hidden py-6 md:px-6 md:py-8 xl:px-8",
+                  i % 2 === 0 ? "pr-4" : "px-4",
+                  i === 2 && "lg:px-6"
+                )}
+              >
                 <p className="label flex items-center gap-2.5">
                   <span className="text-accent">0{i + 1}</span>
                   <span className="h-px w-5 bg-line-strong transition-all duration-500 group-hover/spot:w-9 group-hover/spot:bg-accent" />
                   {stat.label}
                 </p>
-                <p className="mt-3 flex items-baseline font-serif text-6xl leading-none tracking-tight transition-colors duration-500 group-hover/spot:text-accent-soft md:text-7xl">
+                <p className="mt-3 flex items-baseline font-serif text-5xl leading-none tracking-tight transition-colors duration-500 group-hover/spot:text-accent-soft sm:text-6xl xl:text-7xl">
                   <Odometer value={stat.value} delay={1.25 + i * 0.15} />
                   <span className="ml-0.5 italic">
                     <span className="text-gradient-accent">{stat.suffix}</span>

@@ -26,12 +26,13 @@ const FACTS: { label: string; value: React.ReactNode }[] = [
   },
   { label: "Focus", value: "Fintech · Commerce · Education · Logistics" },
   { label: "Stack", value: "Flutter · Next.js · Node.js · Postgres" },
+  { label: "Open source", value: "SyncLane, 6 packages on pub.dev" },
   {
     label: "Status",
     value: (
       <span className="inline-flex items-center gap-2 text-accent">
         <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
-        Available for select projects
+        Open to senior roles · remote or relocation
       </span>
     ),
   },
@@ -101,7 +102,11 @@ export function About() {
                 <span className="text-foreground">Cooperative Bank of Oromia</span>, consumer
                 apps with <span className="text-accent">70K+ downloads</span>, a digital home for
                 Ethiopia&apos;s Zakat &amp; Awqaf Commission, and logistics systems that move real
-                parcels across Addis Ababa.
+                parcels across Addis Ababa. I also author{" "}
+                <a href="#open-source" className="text-foreground underline decoration-accent/60 underline-offset-4 transition-colors hover:text-accent">
+                  SyncLane
+                </a>
+                , an open-source offline-first sync engine for Flutter.
               </p>
               <p>
                 I work end-to-end (architecture, implementation, deployment and

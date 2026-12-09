@@ -110,8 +110,9 @@ export function Contact() {
         </div>
 
         <FadeIn delay={0.15} className="mt-10 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-          I&apos;m taking on a few select engagements. Founders and teams with a
-          hard problem worth solving? I&apos;d love to hear from you.
+          I&apos;m open to senior engineering roles, remote or with relocation, and a
+          few select engagements. Have a hard problem worth solving? I&apos;d love to
+          hear from you.
         </FadeIn>
 
         <div className="mt-16 grid gap-16 lg:grid-cols-12 lg:gap-8">

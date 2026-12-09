@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/constants";
+import { articles, articlePath } from "@/data/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -9,5 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...articles.map((a) => ({
+      url: `${SITE.url}${articlePath(a.slug)}`,
+      lastModified: new Date(a.date),
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    })),
   ];
 }

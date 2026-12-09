@@ -2,6 +2,7 @@ import { SEO, SITE } from "@/lib/constants";
 import { experience } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { techStack } from "@/data/tech-stack";
+import { synclane } from "@/data/open-source";
 
 const abs = (path: string) => `${SITE.url}${path}`;
 
@@ -45,6 +46,8 @@ export function buildStructuredData() {
       "Payment integrations",
       "Fintech",
       "Engineering management",
+      "Offline-first synchronization",
+      "Open-source library design",
     ],
     sameAs: [SITE.github, SITE.linkedin],
   };
@@ -74,6 +77,21 @@ export function buildStructuredData() {
     }),
   };
 
+  const library = {
+    "@type": "SoftwareSourceCode",
+    "@id": abs("/#synclane"),
+    name: synclane.name,
+    description: synclane.description,
+    codeRepository: synclane.repo,
+    url: synclane.pub,
+    programmingLanguage: "Dart",
+    runtimePlatform: "Flutter",
+    license: "https://opensource.org/licenses/MIT",
+    version: synclane.version,
+    author: { "@id": PERSON_ID },
+    keywords: "Flutter, Dart, offline-first, sync, outbox, Drift, Dio",
+  };
+
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -93,11 +111,12 @@ export function buildStructuredData() {
         name: SEO.title,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
-        hasPart: { "@id": abs("/#work") },
+        hasPart: [{ "@id": abs("/#work") }, { "@id": abs("/#synclane") }],
         inLanguage: "en",
       },
       person,
       work,
+      library,
     ],
   };
 }
