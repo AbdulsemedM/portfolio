@@ -1,5 +1,3 @@
-import { cn } from "@/lib/cn";
-
 interface ExternalLinkProps {
   href: string;
   children: React.ReactNode;
@@ -7,21 +5,6 @@ interface ExternalLinkProps {
   "aria-label"?: string;
 }
 
-export function ExternalLink({
-  href,
-  children,
-  className,
-  "aria-label": ariaLabel,
-}: ExternalLinkProps) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={ariaLabel}
-      className={cn(className)}
-    >
-      {children}
-    </a>
-  );
+export function ExternalLink({ children, ...rest }: ExternalLinkProps) {
+  return <a target="_blank" rel="noopener noreferrer" {...rest}>{children}</a>;
 }

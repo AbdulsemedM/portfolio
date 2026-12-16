@@ -21,7 +21,7 @@ export function buildStructuredData() {
     givenName: SITE.firstName,
     familyName: SITE.name.split(" ").slice(1).join(" "),
     url: SITE.url,
-    image: abs("/opengraph-image"),
+    image: abs("/opengraph-image.png"),
     jobTitle: SITE.title,
     description: SEO.description,
     email: `mailto:${SITE.email}`,

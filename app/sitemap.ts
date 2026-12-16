@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    { url: `${SITE.url}/resume`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     ...articles.map((a) => ({
       url: `${SITE.url}${articlePath(a.slug)}`,
       lastModified: new Date(a.date),

@@ -10,7 +10,7 @@
 export const resumeHeadline = "Senior Software Engineer · Mobile & Full-Stack";
 
 export const resumeSummary =
-  "Senior engineer and tech manager with 4+ years shipping production software for banking, commerce, education and logistics: 17 live products, 70K+ app downloads. I lead an engineering team at Meri Technologies, build banking and Islamic-finance platforms at the Cooperative Bank of Oromia, and author SyncLane, an open-source sync engine for Flutter. I work end to end across Flutter, Next.js, Node.js, Go, Spring Boot and PostgreSQL.";
+  "Senior engineer and tech manager with 4+ years shipping production software for banking, commerce, education and logistics: 18 products, 70K+ app downloads. I lead an engineering team at Meri Technologies, build banking and Islamic-finance platforms at the Cooperative Bank of Oromia, and author SyncLane, an open-source sync engine for Flutter. I work end to end across Flutter, Next.js, Node.js, Go, Spring Boot and PostgreSQL.";
 
 export interface RoleDetail {
   bullets: string[];

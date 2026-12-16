@@ -17,7 +17,7 @@ export function Opening() {
         </p>
         <p className="actions arrive">
           <a className="button button-solid" href="#work">See the work</a>
-          <a className="button" href={`mailto:${SITE.email}`}>Contact me</a>
+          <a className="button" href="#contact">Contact me</a>
         </p>
       </div>
       <div aria-hidden="true">

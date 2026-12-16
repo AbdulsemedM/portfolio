@@ -41,20 +41,3 @@ export const SEO = {
     "Open-source Flutter library",
   ],
 } as const;
-
-export const SECTION_IDS = {
-  about: "about",
-  capabilities: "capabilities",
-  projects: "work",
-  openSource: "open-source",
-  experience: "experience",
-  contact: "contact",
-} as const;
-
-export const NAV_LINKS = [
-  { label: "About", href: `#${SECTION_IDS.about}` },
-  { label: "Work", href: `#${SECTION_IDS.projects}` },
-  { label: "Open source", href: `#${SECTION_IDS.openSource}` },
-  { label: "Experience", href: `#${SECTION_IDS.experience}` },
-  { label: "Contact", href: `#${SECTION_IDS.contact}` },
-] as const;

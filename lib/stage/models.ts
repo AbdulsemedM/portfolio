@@ -74,7 +74,7 @@ export function screenMaterial() {
 
 type Draw = (g: CanvasRenderingContext2D) => void;
 
-function drawn(renderer: THREE.WebGLRenderer, draw: Draw) {
+export function drawn(renderer: THREE.WebGLRenderer, draw: Draw) {
   const c = document.createElement("canvas");
   c.width = 1000; c.height = 2085;
   const g = c.getContext("2d")!;

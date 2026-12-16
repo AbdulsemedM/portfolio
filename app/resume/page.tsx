@@ -1,4 +1,4 @@
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import "../layers.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/constants";
@@ -37,18 +37,24 @@ const PRINT_CSS = `
 @page { size: A4; margin: 0; }
 @media print {
   html, body { background: #fff !important; }
-  body::after, .no-print, body > div[aria-hidden="true"] { display: none !important; }
-  .sheet { box-shadow: none !important; margin: 0 !important; }
+  .no-print { display: none !important; }
+  .sheet { margin: 0 !important; }
+}
+.bullets { padding-left: 3.4mm; list-style: disc; }
+.bullets li::marker { color: #b4532a; }
+/* On a phone the sheet gives up being A4 and becomes a page to read. */
+@media screen and (max-width: 799px) {
+  .sheet { width: auto; height: auto; padding: 26px 18px 34px; zoom: 1.28; }
+  .sheet > header { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .sheet > header ul { text-align: left; }
+  .sheet dl { grid-template-columns: 21mm 1fr; }
 }
 `;
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-[3.8mm]">
-      <h2 className="mb-[1.8mm] flex items-center gap-[2.5mm] text-[7.6pt] font-semibold uppercase tracking-[0.2em] text-[#b4532a]">
-        {title}
-        <span className="h-px flex-1 bg-[#e7e1da]" aria-hidden="true" />
-      </h2>
+    <section className="mt-[3.2mm]">
+      <h2 className="mb-[1.6mm] border-b border-[#e3dcd8] pb-[1mm] text-[10.4pt] font-semibold leading-tight tracking-[-0.01em] text-[#b4532a]">{title}</h2>
       {children}
     </section>
   );
@@ -80,10 +86,9 @@ function Role({
         {period && <span className="shrink-0 text-[8.4pt] tabular-nums text-[#57534e]">{period.replace("Present", "present")}</span>}
       </div>
       {note && <p className="mt-[0.6mm] text-[8.8pt] leading-[1.42] text-[#292524]">{note}</p>}
-      <ul className="mt-[1mm] space-y-[0.7mm] empty:hidden">
+      <ul className="bullets mt-[1mm] space-y-[0.7mm] empty:hidden">
         {bullets.map((b) => (
-          <li key={b} className="relative pl-[3.4mm] text-[8.8pt] leading-[1.42] text-[#292524]">
-            <span className="absolute left-0 top-[0.62em] h-[1.1mm] w-[1.1mm] rounded-full bg-[#b4532a]" aria-hidden="true" />
+          <li key={b} className="text-[8.8pt] leading-[1.42] text-[#292524]">
             {b}
           </li>
         ))}
@@ -104,30 +109,21 @@ export default function ResumePage() {
   const writeUp = articles[0];
 
   return (
-    <main className="min-h-screen bg-[#1a1816] py-10 print:bg-white print:py-0">
-      <ScrollProgress />
+    <main className="min-h-screen bg-[#151313] pb-16 pt-4 print:bg-white print:py-0">
       <style dangerouslySetInnerHTML={{ __html: PRINT_CSS }} />
 
-      <div className="no-print mx-auto mb-6 flex w-[210mm] max-w-full items-center justify-between px-4 text-sm">
-        <Link href="/" className="text-muted transition-colors hover:text-accent">
-          ← Portfolio
-        </Link>
-        <a href={SITE.resumePath} download={SITE.resumeFileName} className="btn-solid !px-5 !py-2.5">
-          Download PDF
-        </a>
+      <div className="layers no-print mx-auto mb-5 flex w-[210mm] max-w-full items-center justify-between px-4">
+        <Link href="/" className="inline-flex min-h-[44px] items-center font-medium">Back to the portfolio</Link>
+        <a href={SITE.resumePath} download={SITE.resumeFileName} className="button button-solid">Download PDF</a>
       </div>
 
       <article
-        className="sheet mx-auto h-[297mm] w-[210mm] overflow-hidden bg-white px-[15mm] pb-[12mm] pt-[13mm] font-sans text-[#1c1917] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]"
-        style={{ fontFeatureSettings: '"ss01", "cv11"' }}
+        className="sheet mx-auto h-[297mm] w-[210mm] overflow-hidden bg-white px-[15mm] pb-[12mm] pt-[13mm] font-sans text-[#1c1917]"
       >
         {/* Header */}
         <header className="flex items-end justify-between gap-[8mm] border-b border-[#e7e1da] pb-[3.4mm]">
           <div>
-            <h1 className="font-serif text-[27pt] leading-none tracking-tight text-[#1c1917]">
-              {SITE.name}
-              <span className="text-[#b4532a]">.</span>
-            </h1>
+            <h1 className="text-[25pt] font-medium leading-none tracking-[-0.04em] text-[#1c1917]">{SITE.name}</h1>
             <p className="mt-[1.8mm] text-[10.5pt] font-medium text-[#44403c]">{resumeHeadline}</p>
             <p className="mt-[1.2mm] text-[8.6pt] text-[#57534e]">
               {SITE.location} · <span className="font-medium text-[#b4532a]">Open to remote or relocation</span>
@@ -183,10 +179,9 @@ export default function ResumePage() {
               {writeUp.title}
             </a>
           </p>
-          <ul className="mt-[1mm] space-y-[0.7mm]">
+          <ul className="bullets mt-[1mm] space-y-[0.7mm]">
             {resumeOpenSource.bullets.map((b) => (
-              <li key={b} className="relative pl-[3.4mm] text-[8.8pt] leading-[1.42] text-[#292524]">
-                <span className="absolute left-0 top-[0.62em] h-[1.1mm] w-[1.1mm] rounded-full bg-[#b4532a]" aria-hidden="true" />
+              <li key={b} className="text-[8.8pt] leading-[1.42] text-[#292524]">
                 {b}
               </li>
             ))}

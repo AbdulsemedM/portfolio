@@ -7,23 +7,7 @@ import { buildStructuredData } from "@/lib/structured-data";
 
 // Fonts are self-hosted (latin subset, from Google Fonts) rather than loaded via
 // next/font/google: a cached Google response on Vercel produced mismatched
-// class hashes between the HTML and the CSS, silently dropping Inter.
-const inter = localFont({
-  src: "./fonts/Inter-Variable.woff2",
-  weight: "100 900",
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const serif = localFont({
-  src: [
-    { path: "./fonts/InstrumentSerif-Regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/InstrumentSerif-Italic.woff2", weight: "400", style: "italic" },
-  ],
-  variable: "--font-serif",
-  display: "swap",
-});
-
+// class hashes between the HTML and the CSS, silently dropping the typeface.
 const host = localFont({
   src: "./fonts/HostGrotesk-Variable.woff2",
   weight: "300 800",
@@ -93,11 +77,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${serif.variable} ${mono.variable} ${host.variable}`}
-    >
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+    <html lang="en" className={`${host.variable} ${mono.variable}`}>
+      <body className="min-h-screen bg-[#151313] font-sans text-[#f3f1f0] antialiased">
         {children}
         <script
           type="application/ld+json"

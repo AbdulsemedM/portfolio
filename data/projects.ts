@@ -26,9 +26,6 @@ export interface Project {
   description: string;
   tags: string[];
   links: ProjectLink[];
-  /** Shown in the large showcase above the list. */
-  featured?: boolean;
-  badge?: string;
   media?: ProjectMedia;
 }
 
@@ -103,7 +100,6 @@ const list: Omit<Project, "media">[] = [
         url: "https://play.google.com/store/apps/details?id=com.hudhud.campus",
       },
     ],
-    badge: "New",
   },
   {
     id: "ezac",
@@ -114,7 +110,6 @@ const list: Omit<Project, "media">[] = [
       "Ethiopia's digital home for Zakat and Waqf. Calculate zakat with precision, give to verified causes, endow money or land waqf, and follow the impact transparently. Mobile app in Amharic, Afaan Oromo, Somali, Arabic and English.",
     tags: ["Flutter", "Bloc", "Payments", "Maps", "5 Languages"],
     links: [{ label: "Visit Site", url: "https://ezaac.com/" }],
-    badge: "New",
   },
   {
     id: "merchant-nation",
@@ -153,10 +148,6 @@ const list: Omit<Project, "media">[] = [
       {
         label: "Innovation Hub",
         url: "https://dxvalley.com/innovationhub",
-      },
-      {
-        label: "GitHub",
-        url: "https://github.com/AbdulsemedM/Cooperatives-Management-system",
       },
     ],
   },
@@ -268,7 +259,6 @@ const list: Omit<Project, "media">[] = [
       "Corporate site for an Addis Ababa trading house exporting Ethiopian fresh produce and pulses across the Horn of Africa and beyond, with sector pages, an interactive trade-lane network, and quote requests.",
     tags: ["Next.js", "React", "TailwindCSS", "SEO", "Dark Mode"],
     links: [{ label: "Visit Site", url: "https://anglertrading.com/" }],
-    badge: "New",
   },
   {
     id: "abaystock",
@@ -353,7 +343,7 @@ const list: Omit<Project, "media">[] = [
   },
 ];
 
-/** Display order — anything not listed keeps its place after these. */
+/** Order in the structured data. Anything not listed keeps its place after these. */
 const ORDER = [
   "commercepal",
   "abaymart",
@@ -365,9 +355,6 @@ const ORDER = [
   "merchant-nation",
 ];
 
-/** Shown in the large showcase above the archive. */
-const FEATURED = new Set(["commercepal", "abaymart"]);
-
 const rank = (id: string) => {
   const i = ORDER.indexOf(id);
   return i === -1 ? ORDER.length : i;
@@ -375,11 +362,4 @@ const rank = (id: string) => {
 
 export const projects: Project[] = [...list]
   .sort((a, b) => rank(a.id) - rank(b.id))
-  .map((p) => ({ ...p, featured: FEATURED.has(p.id), media: media[p.id] }));
-
-export const companyGroups: { id: CompanyId; label: string }[] = [
-  { id: "cbo", label: "Cooperative Bank of Oromia" },
-  { id: "hudhud", label: "HudHud Corporation PLC" },
-  { id: "meri", label: "Meri Technologies PLC" },
-  { id: "other", label: "Independent & Clients" },
-];
+  .map((p) => ({ ...p, media: media[p.id] }));

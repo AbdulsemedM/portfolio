@@ -1,61 +1,13 @@
 import type { Config } from "tailwindcss";
 
+// Only the résumé sheet is laid out with utilities; everything else is in layers.css and reading.css.
 const config: Config = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      colors: {
-        background: "#0b0a09",
-        surface: "#131210",
-        elevated: "#1a1816",
-        foreground: "#ede9e3",
-        muted: "#8f8a82",
-        subtle: "#5c5852",
-        line: "rgba(237, 233, 227, 0.09)",
-        "line-strong": "rgba(237, 233, 227, 0.18)",
-        accent: "#b4532a",
-        "accent-soft": "#d98a66",
-      },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
+        sans: ["var(--font-host)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
-      },
-      letterSpacing: {
-        tightest: "-0.045em",
-      },
-      transitionTimingFunction: {
-        "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
-      },
-      animation: {
-        "pulse-dot": "pulse-dot 2.4s ease-out infinite",
-        "float-a": "float-a 18s ease-in-out infinite",
-        "float-b": "float-b 22s ease-in-out infinite",
-        bob: "bob 5s ease-in-out infinite",
-      },
-      keyframes: {
-        "pulse-dot": {
-          "0%": { boxShadow: "0 0 0 0 rgba(180, 83, 42, 0.55)" },
-          "70%": { boxShadow: "0 0 0 8px rgba(180, 83, 42, 0)" },
-          "100%": { boxShadow: "0 0 0 0 rgba(180, 83, 42, 0)" },
-        },
-        "float-a": {
-          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
-          "33%": { transform: "translate3d(-8%, 6%, 0) scale(1.08)" },
-          "66%": { transform: "translate3d(5%, -4%, 0) scale(0.95)" },
-        },
-        bob: {
-          "0%, 100%": { transform: "translateY(0) rotate(-6deg)" },
-          "50%": { transform: "translateY(-10px) rotate(-2deg)" },
-        },
-        "float-b": {
-          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
-          "50%": { transform: "translate3d(10%, -8%, 0) scale(1.12)" },
-        },
       },
     },
   },
