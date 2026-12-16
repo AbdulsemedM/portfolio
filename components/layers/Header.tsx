@@ -27,6 +27,7 @@ export function Header() {
       <a href="#top">{SITE.name}</a>
       <nav aria-label="Main">
         <a href="#work">Work</a>
+        <a href="#engineering" className="wide-only">Engineering</a>
         <a href="/resume" className="wide-only">Résumé</a>
         <a href={`mailto:${SITE.email}`}>Contact</a>
       </nav>
