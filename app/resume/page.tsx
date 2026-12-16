@@ -1,3 +1,4 @@
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/constants";
@@ -104,6 +105,7 @@ export default function ResumePage() {
 
   return (
     <main className="min-h-screen bg-[#1a1816] py-10 print:bg-white print:py-0">
+      <ScrollProgress />
       <style dangerouslySetInnerHTML={{ __html: PRINT_CSS }} />
 
       <div className="no-print mx-auto mb-6 flex w-[210mm] max-w-full items-center justify-between px-4 text-sm">

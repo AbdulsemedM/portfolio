@@ -1,3 +1,4 @@
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { articles, articlePath } from "@/data/articles";
@@ -107,6 +108,7 @@ export default function ArticlePage() {
 
   return (
     <>
+      <ScrollProgress />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
 
       <header className="border-b border-line">

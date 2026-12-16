@@ -4,7 +4,6 @@ import Script from "next/script";
 import "./globals.css";
 import { SEO, SITE } from "@/lib/constants";
 import { buildStructuredData } from "@/lib/structured-data";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
 
 // Fonts are self-hosted (latin subset, from Google Fonts) rather than loaded via
 // next/font/google: a cached Google response on Vercel produced mismatched
@@ -25,6 +24,13 @@ const serif = localFont({
   display: "swap",
 });
 
+const host = localFont({
+  src: "./fonts/HostGrotesk-Variable.woff2",
+  weight: "300 800",
+  variable: "--font-host",
+  display: "swap",
+});
+
 const mono = localFont({
   src: "./fonts/JetBrainsMono-Variable.woff2",
   weight: "100 800",
@@ -35,7 +41,7 @@ const mono = localFont({
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export const viewport: Viewport = {
-  themeColor: "#0b0a09",
+  themeColor: "#151313",
 };
 
 export const metadata: Metadata = {
@@ -89,10 +95,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${serif.variable} ${mono.variable}`}
+      className={`${inter.variable} ${serif.variable} ${mono.variable} ${host.variable}`}
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        <ScrollProgress />
         {children}
         <script
           type="application/ld+json"

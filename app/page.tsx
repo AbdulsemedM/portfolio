@@ -1,27 +1,22 @@
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
-import { TechStack } from "@/components/TechStack";
-import { Projects } from "@/components/Projects";
-import { OpenSource } from "@/components/OpenSource";
-import { Experience } from "@/components/Experience";
-import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
+import "./layers.css";
+import { Header } from "@/components/layers/Header";
+import { World } from "@/components/layers/World";
+import { Opening } from "@/components/layers/Opening";
+import { Apps } from "@/components/layers/Apps";
+import { Sites } from "@/components/layers/Sites";
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
+    <div className="layers">
+      <noscript><style>{".opening-still{display:block!important}"}</style></noscript>
+      <Header />
       <main>
-        <Hero />
-        <About />
-        <TechStack />
-        <Projects />
-        <OpenSource />
-        <Experience />
-        <Contact />
+        <World>
+          <Opening />
+          <Apps />
+        </World>
+        <Sites />
       </main>
-      <Footer />
-    </>
+    </div>
   );
 }
